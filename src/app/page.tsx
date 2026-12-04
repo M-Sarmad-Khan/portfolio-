@@ -317,7 +317,7 @@ export default function HomePage() {
                   key={group.category}
                   className="rounded-[6px] border border-[var(--line-strong)] bg-[var(--surface)] p-6"
                 >
-                  <h3 className="font-mono-label text-xs font-bold uppercase tracking-[0.06em] text-[var(--text)]">
+                  <h3 className="font-mono-label text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
                     {group.category}
                   </h3>
                   <ul className="mt-4 list-disc space-y-2 pl-4 text-[14px] font-medium leading-[1.55] text-[var(--text)]">
