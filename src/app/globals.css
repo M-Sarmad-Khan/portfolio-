@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+:root {
+  --white: #FFFFFF;
+  --ivory: #F6F2E9;
+  --ivory-2: #EDE7DA;
+  --espresso: #2A1E18;
+
+  --bg: var(--ivory);
+  --surface: var(--ivory-2);
+  --card: var(--white);
+  --text: var(--espresso);
+  --text-muted: rgb(42 30 24 / 0.78);
+  --line: rgb(42 30 24 / 0.16);
+  --line-strong: rgb(42 30 24 / 0.34);
+  --btn-bg: var(--espresso);
+  --btn-text: var(--white);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--espresso);
+  color: var(--ivory);
+}
+
+:focus-visible {
+  outline: 2px solid var(--espresso);
+  outline-offset: 3px;
+}
+
+.font-mono-label {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Animated underline link */
+.link-underline {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease-out;
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Hero stagger entrance */
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: fadeUpIn 580ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+/* Sliding profile & name reveal */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.profile-slide {
+  opacity: 0;
+  animation: slideInRight 680ms cubic-bezier(0.2, 0.7, 0.2, 1) 140ms forwards;
+}
+
+/* Section slide-down / slide-in on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 640ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 640ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hairline draw-in */
+.hairline {
+  height: 1px;
+  background-color: var(--line);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hairline.is-visible {
+  transform: scaleX(1);
+}
+
+/* Project row hover */
+.project-row {
+  transition: background-color 220ms ease-out;
+}
+
+.project-row:hover {
+  background-color: var(--surface);
+}
+
+.project-row .row-arrow {
+  transition: transform 220ms ease-out;
+}
+
+.project-row:hover .row-arrow {
+  transform: translateX(4px);
+}
+
+/* Moving color wave inside PORTFOLIO text (right to left) */
+@keyframes textWaveRTL {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.portfolio-wave {
+  background: linear-gradient(
+    90deg,
+    #2A1E18 0%,
+    #2A1E18 30%,
+    #6B4F3E 45%,
+    #9C7A63 50%,
+    #6B4F3E 55%,
+    #2A1E18 70%,
+    #2A1E18 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fadeUpIn 580ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards, textWaveRTL 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
