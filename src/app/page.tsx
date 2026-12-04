@@ -317,7 +317,7 @@ export default function HomePage() {
                   key={group.category}
                   className="rounded-[6px] border border-[var(--line-strong)] bg-[var(--surface)] p-6"
                 >
-                  <h3 className="font-mono-label text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                  <h3 className="text-xl font-bold tracking-[-0.01em] text-[var(--text)]">
                     {group.category}
                   </h3>
                   <ul className="mt-4 list-disc space-y-2 pl-4 text-[14px] font-medium leading-[1.55] text-[var(--text)]">
@@ -349,7 +349,7 @@ export default function HomePage() {
             <div className="reveal grid grid-cols-1 gap-8 sm:grid-cols-2 md:col-span-9">
               {siteContent.skills.map((group) => (
                 <div key={group.group} className="border-t border-[var(--line)] pt-4">
-                  <h3 className="font-mono-label text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                  <h3 className="text-xl font-bold tracking-[-0.01em] text-[var(--text)]">
                     {group.group}
                   </h3>
                   <ul className="mt-3 space-y-1.5 text-[15px] font-medium text-[var(--text)]">
