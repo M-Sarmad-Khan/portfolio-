@@ -75,6 +75,39 @@ export const siteContent = {
       items: ["Python", "Django REST", "React", "Node.js", "PostgreSQL", "Flask", "Streamlit"],
     },
   ],
+  industryExperience: [
+    {
+      role: "AI Engineer",
+      company: "Owlvest · Part-time",
+      period: "May 2025 – Dec 2025",
+      location: "Islamabad, Pakistan · Remote",
+      highlights: [
+        "Built an end-to-end RAG pipeline serving users across Discord and LinkedIn, processing a 10MB knowledge base with sub-second retrieval.",
+        "Fine-tuned LLMs for domain-specific financial reasoning, reducing hallucination rate for active users.",
+      ],
+    },
+    {
+      role: "Metrix Co-Lead",
+      company: "Metrix Pakistan · Apprenticeship",
+      period: "Aug 2024 – Mar 2025",
+      location: "Pakistan",
+      highlights: [],
+    },
+    {
+      role: "ML Intern",
+      company: "Bytewise Limited · Internship",
+      period: "Jun 2024 – Sep 2024",
+      location: "Islamabad, Pakistan · Remote",
+      highlights: [],
+    },
+    {
+      role: "IT Executive Intern",
+      company: "Doctor Billing Experts L.L.C · Internship",
+      period: "Jun 2023 – Aug 2023",
+      location: "Modesto, California, USA · Remote",
+      highlights: [],
+    },
+  ],
   research: [
     {
       id: "R1",
@@ -301,7 +334,7 @@ export const siteContent = {
     },
     {
       category: "Hobbies & Interests",
-      items: ["Gardening", "Cooking", "Gaming", "Voice Acting (Learning)"],
+      items: ["Gardening", "Cooking", "Video Gaming", "Voice Acting (Learning)"],
     },
   ],
 };
