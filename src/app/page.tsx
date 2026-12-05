@@ -164,29 +164,36 @@ export default function HomePage() {
               </h2>
             </div>
 
-            <div className="reveal grid grid-cols-1 items-start gap-6 md:col-span-9 md:grid-cols-2">
+            <div className="reveal grid grid-cols-1 items-stretch gap-6 md:col-span-9 md:grid-cols-2">
               {/* Industry Column */}
-              <div className="rounded-[6px] border border-[var(--line-strong)] bg-[var(--surface)] p-6">
-                <h3 className="text-xl font-bold tracking-[-0.01em] text-[var(--text)] border-b border-[var(--line)] pb-3">
-                  Industry Experience
-                </h3>
-                <div className="mt-5 space-y-5">
+              <div className="flex h-full flex-col rounded-[6px] border border-[var(--line-strong)] bg-[var(--surface)] p-6">
+                <div className="flex items-baseline justify-between border-b border-[var(--line-strong)] pb-3">
+                  <h3 className="text-xl font-bold tracking-[-0.01em] text-[var(--text)]">
+                    Industry Experience
+                  </h3>
+                  <span className="font-mono-label text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                    04 Roles
+                  </span>
+                </div>
+                <div className="mt-5 flex-1 divide-y divide-[var(--line)]">
                   {siteContent.industryExperience.map((exp) => (
                     <article
                       key={`${exp.role}-${exp.company}`}
-                      className="border-b border-[var(--line)] pb-5 last:border-b-0 last:pb-0"
+                      className="py-4 first:pt-0 last:pb-0"
                     >
-                      <span className="font-mono-label text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
-                        {exp.period}
-                      </span>
-                      <h4 className="mt-1 text-base font-bold tracking-[-0.01em] text-[var(--text)]">
-                        {exp.role}
-                      </h4>
-                      <p className="font-mono-label mt-0.5 text-xs font-semibold text-[var(--text-muted)]">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h4 className="text-base font-bold tracking-[-0.01em] text-[var(--text)]">
+                          {exp.role}
+                        </h4>
+                        <span className="font-mono-label text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                          {exp.period}
+                        </span>
+                      </div>
+                      <p className="font-mono-label mt-1 text-xs font-semibold text-[var(--text-muted)]">
                         {exp.company} · {exp.location}
                       </p>
                       {exp.highlights.length > 0 && (
-                        <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-[14px] font-medium leading-[1.55] text-[var(--text)]">
+                        <ul className="mt-2.5 list-disc space-y-1 pl-4 text-[14px] font-medium leading-[1.55] text-[var(--text)]">
                           {exp.highlights.map((h) => (
                             <li key={h}>{h}</li>
                           ))}
@@ -198,31 +205,36 @@ export default function HomePage() {
               </div>
 
               {/* Research Column */}
-              <div className="rounded-[6px] border border-[var(--line-strong)] bg-[var(--surface)] p-6">
-                <h3 className="text-xl font-bold tracking-[-0.01em] text-[var(--text)] border-b border-[var(--line)] pb-3">
-                  Research Work
-                </h3>
-                <div className="mt-5 space-y-5">
+              <div className="flex h-full flex-col rounded-[6px] border border-[var(--line-strong)] bg-[var(--surface)] p-6">
+                <div className="flex items-baseline justify-between border-b border-[var(--line-strong)] pb-3">
+                  <h3 className="text-xl font-bold tracking-[-0.01em] text-[var(--text)]">
+                    Research Work
+                  </h3>
+                  <span className="font-mono-label text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                    03 Labs &amp; FYP
+                  </span>
+                </div>
+                <div className="mt-5 flex-1 divide-y divide-[var(--line)]">
                   {siteContent.research.map((item) => (
                     <article
                       key={item.id}
-                      className="border-b border-[var(--line)] pb-5 last:border-b-0 last:pb-0"
+                      className="py-4 first:pt-0 last:pb-0"
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <span className="font-mono-label text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
                           {item.id} · {item.period}
                         </span>
-                        <span className="font-mono-label text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text)]">
+                        <span className="font-mono-label rounded-full border border-[var(--line-strong)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-[var(--text)]">
                           {item.metric}
                         </span>
                       </div>
-                      <h4 className="mt-1 text-base font-bold tracking-[-0.01em] text-[var(--text)]">
+                      <h4 className="mt-1.5 text-base font-bold tracking-[-0.01em] text-[var(--text)]">
                         {item.title}
                       </h4>
-                      <p className="font-mono-label mt-0.5 text-xs font-semibold text-[var(--text-muted)]">
+                      <p className="font-mono-label mt-1 text-xs font-semibold text-[var(--text-muted)]">
                         {item.institution}
                       </p>
-                      <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-[14px] font-medium leading-[1.55] text-[var(--text)]">
+                      <ul className="mt-2.5 list-disc space-y-1 pl-4 text-[14px] font-medium leading-[1.55] text-[var(--text)]">
                         {item.highlights.map((h) => (
                           <li key={h}>{h}</li>
                         ))}

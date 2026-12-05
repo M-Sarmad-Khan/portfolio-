@@ -91,21 +91,27 @@ export const siteContent = {
       company: "Metrix Pakistan · Apprenticeship",
       period: "Aug 2024 – Mar 2025",
       location: "Pakistan",
-      highlights: [],
+      highlights: [
+        "Co-led technical initiatives, community events, and student outreach across Pakistan.",
+      ],
     },
     {
       role: "ML Intern",
       company: "Bytewise Limited · Internship",
       period: "Jun 2024 – Sep 2024",
       location: "Islamabad, Pakistan · Remote",
-      highlights: [],
+      highlights: [
+        "Developed and evaluated machine learning and clinical CNN models in PyTorch.",
+      ],
     },
     {
       role: "IT Executive Intern",
       company: "Doctor Billing Experts L.L.C · Internship",
       period: "Jun 2023 – Aug 2023",
       location: "Modesto, California, USA · Remote",
-      highlights: [],
+      highlights: [
+        "Supported healthcare billing operations, data workflows, and technical systems.",
+      ],
     },
   ],
   research: [
