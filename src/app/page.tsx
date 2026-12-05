@@ -148,13 +148,100 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 02 / PROJECTS */}
+        {/* 02 / EXPERIENCE & RESEARCH */}
+        <section id="experience" className="scroll-mt-16 pb-20 md:pb-28">
+          <div className="hairline mb-10" />
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+            <div className="md:col-span-3">
+              <span className="font-mono-label text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                02 / EXPERIENCE
+              </span>
+              <h2
+                className="mt-2 font-bold tracking-[-0.02em] text-[var(--text)]"
+                style={{ fontSize: "clamp(1.75rem, 3vw, 2.25rem)", lineHeight: 1.1 }}
+              >
+                Industry &amp; Research
+              </h2>
+            </div>
+
+            <div className="reveal grid grid-cols-1 items-start gap-6 md:col-span-9 md:grid-cols-2">
+              {/* Industry Column */}
+              <div className="rounded-[6px] border border-[var(--line-strong)] bg-[var(--surface)] p-6">
+                <h3 className="text-xl font-bold tracking-[-0.01em] text-[var(--text)] border-b border-[var(--line)] pb-3">
+                  Industry Experience
+                </h3>
+                <div className="mt-5 space-y-5">
+                  {siteContent.industryExperience.map((exp) => (
+                    <article
+                      key={`${exp.role}-${exp.company}`}
+                      className="border-b border-[var(--line)] pb-5 last:border-b-0 last:pb-0"
+                    >
+                      <span className="font-mono-label text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                        {exp.period}
+                      </span>
+                      <h4 className="mt-1 text-base font-bold tracking-[-0.01em] text-[var(--text)]">
+                        {exp.role}
+                      </h4>
+                      <p className="font-mono-label mt-0.5 text-xs font-semibold text-[var(--text-muted)]">
+                        {exp.company} · {exp.location}
+                      </p>
+                      {exp.highlights.length > 0 && (
+                        <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-[14px] font-medium leading-[1.55] text-[var(--text)]">
+                          {exp.highlights.map((h) => (
+                            <li key={h}>{h}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              {/* Research Column */}
+              <div className="rounded-[6px] border border-[var(--line-strong)] bg-[var(--surface)] p-6">
+                <h3 className="text-xl font-bold tracking-[-0.01em] text-[var(--text)] border-b border-[var(--line)] pb-3">
+                  Research Work
+                </h3>
+                <div className="mt-5 space-y-5">
+                  {siteContent.research.map((item) => (
+                    <article
+                      key={item.id}
+                      className="border-b border-[var(--line)] pb-5 last:border-b-0 last:pb-0"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="font-mono-label text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                          {item.id} · {item.period}
+                        </span>
+                        <span className="font-mono-label text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text)]">
+                          {item.metric}
+                        </span>
+                      </div>
+                      <h4 className="mt-1 text-base font-bold tracking-[-0.01em] text-[var(--text)]">
+                        {item.title}
+                      </h4>
+                      <p className="font-mono-label mt-0.5 text-xs font-semibold text-[var(--text-muted)]">
+                        {item.institution}
+                      </p>
+                      <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-[14px] font-medium leading-[1.55] text-[var(--text)]">
+                        {item.highlights.map((h) => (
+                          <li key={h}>{h}</li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 03 / PROJECTS */}
         <section id="projects" className="scroll-mt-16 pb-20 md:pb-28">
           <div className="hairline mb-10" />
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
             <div className="md:col-span-3">
               <span className="font-mono-label text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
-                02 / PROJECTS
+                03 / PROJECTS
               </span>
               <h2
                 className="mt-2 font-bold tracking-[-0.02em] text-[var(--text)]"
@@ -232,93 +319,6 @@ export default function HomePage() {
                     </div>
                   </div>
                 ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 03 / EXPERIENCE & RESEARCH */}
-        <section id="experience" className="scroll-mt-16 pb-20 md:pb-28">
-          <div className="hairline mb-10" />
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
-            <div className="md:col-span-3">
-              <span className="font-mono-label text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
-                03 / EXPERIENCE
-              </span>
-              <h2
-                className="mt-2 font-bold tracking-[-0.02em] text-[var(--text)]"
-                style={{ fontSize: "clamp(1.75rem, 3vw, 2.25rem)", lineHeight: 1.1 }}
-              >
-                Industry &amp; Research
-              </h2>
-            </div>
-
-            <div className="reveal grid grid-cols-1 gap-8 md:col-span-9 md:grid-cols-2">
-              {/* Industry Column */}
-              <div>
-                <h3 className="font-mono-label border-b border-[var(--line-strong)] pb-3 text-xs font-bold uppercase tracking-[0.08em] text-[var(--text)]">
-                  Industry Experience
-                </h3>
-                <div className="mt-6 space-y-6">
-                  {siteContent.industryExperience.map((exp) => (
-                    <article
-                      key={`${exp.role}-${exp.company}`}
-                      className="border-b border-[var(--line)] pb-5 last:border-b-0 last:pb-0"
-                    >
-                      <span className="font-mono-label text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
-                        {exp.period}
-                      </span>
-                      <h4 className="mt-1 text-lg font-bold tracking-[-0.01em] text-[var(--text)]">
-                        {exp.role}
-                      </h4>
-                      <p className="font-mono-label text-xs font-semibold text-[var(--text-muted)]">
-                        {exp.company} · {exp.location}
-                      </p>
-                      {exp.highlights.length > 0 && (
-                        <ul className="mt-2.5 list-disc space-y-1 pl-4 text-[14px] font-medium leading-[1.55] text-[var(--text)]">
-                          {exp.highlights.map((h) => (
-                            <li key={h}>{h}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </article>
-                  ))}
-                </div>
-              </div>
-
-              {/* Research Column */}
-              <div>
-                <h3 className="font-mono-label border-b border-[var(--line-strong)] pb-3 text-xs font-bold uppercase tracking-[0.08em] text-[var(--text)]">
-                  Research Work
-                </h3>
-                <div className="mt-6 space-y-6">
-                  {siteContent.research.map((item) => (
-                    <article
-                      key={item.id}
-                      className="border-b border-[var(--line)] pb-5 last:border-b-0 last:pb-0"
-                    >
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <span className="font-mono-label text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
-                          {item.id} · {item.period}
-                        </span>
-                        <span className="font-mono-label text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text)]">
-                          {item.metric}
-                        </span>
-                      </div>
-                      <h4 className="mt-1 text-lg font-bold tracking-[-0.01em] text-[var(--text)]">
-                        {item.title}
-                      </h4>
-                      <p className="font-mono-label text-xs font-semibold text-[var(--text-muted)]">
-                        {item.institution}
-                      </p>
-                      <ul className="mt-2.5 list-disc space-y-1 pl-4 text-[14px] font-medium leading-[1.55] text-[var(--text)]">
-                        {item.highlights.map((h) => (
-                          <li key={h}>{h}</li>
-                        ))}
-                      </ul>
-                    </article>
-                  ))}
-                </div>
               </div>
             </div>
           </div>

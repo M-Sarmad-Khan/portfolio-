@@ -37,11 +37,11 @@ export function Header() {
           <a href="/#about" className="link-underline text-sm font-semibold text-[var(--text)]">
             About
           </a>
-          <a href="/#projects" className="link-underline text-sm font-semibold text-[var(--text)]">
-            Projects
-          </a>
           <a href="/#experience" className="link-underline text-sm font-semibold text-[var(--text)]">
             Experience
+          </a>
+          <a href="/#projects" className="link-underline text-sm font-semibold text-[var(--text)]">
+            Projects
           </a>
           <a href="/#contact" className="link-underline text-sm font-semibold text-[var(--text)]">
             Contact
